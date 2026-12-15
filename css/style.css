@@ -375,7 +375,7 @@ html.en-hero .kit-demo-pill,body.visor-abierto .kit-demo-pill,body.menu-abierto 
 .dia__fin.visto .dia__ventana img{transition-delay:1.3s}
 /* floating: el crédito del pie nunca queda tapado */
 @media (max-width:1099px){.pie{padding-bottom:calc(170px + env(safe-area-inset-bottom))}}
-html.en-pie .fijo{transform:translateY(140%)}
+@media (max-width:1099px){html.en-pie .fijo{transform:translateY(140%)}}
 html.en-pie .kit-demo-pill{opacity:0!important;pointer-events:none}
 .car__todas{min-height:44px}
 .ha-titulo{font-size:clamp(32px,10.4vw,56px)}
@@ -387,5 +387,4 @@ html.en-pie .kit-demo-pill{opacity:0!important;pointer-events:none}
 @media (max-width:1099px){html.en-wow .kit-demo-pill{opacity:0!important;pointer-events:none}}
 @media (max-width:599px){.kit-demo-pill{font-size:12px!important;padding:8px 12px!important}}
 .casa{align-content:start}
-@media (min-width:1100px){html.en-pie .fijo.on{transform:none}}
 .dia__ventana{clip-path:polygon(7.2% 33.8%,52.3% 6.1%,95.1% 34.5%,95.1% 97.1%,7.2% 97.1%)}
