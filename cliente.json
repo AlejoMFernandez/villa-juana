@@ -1,0 +1,134 @@
+{
+ "$schema": "https://raw.githubusercontent.com/AlejoMFernandez/kit-demos/main/docs/cliente.schema.json",
+ "id": "villa-juana",
+ "nombre": "Villa Juana",
+ "pais": "UY",
+ "idioma": "es",
+ "modo": "demo",
+ "whatsapp": "59899381159",
+ "instagram": "villajuanauruguay",
+ "prefijoPedido": "VJ",
+ "marca": {
+  "logo": "img/logo.png",
+  "logoPanel": "img/logo-claro.png",
+  "favicon": "img/favicon.png",
+  "logoClaro": "img/logo-claro.png",
+  "isotipo": "img/isotipo.png",
+  "colores": {
+   "fondo": "#F4F1E8",
+   "superficie": "#FBFAF5",
+   "texto": "#263126",
+   "primario": "#55543A",
+   "acento": "#2E6F82",
+   "borde": "#DDD8C8"
+  },
+  "fuentes": {
+   "titulos": "'Josefin Sans', sans-serif",
+   "texto": "'Manrope', sans-serif",
+   "googleFonts": "",
+   "css": "css/fuentes.css"
+  },
+  "estilo": {
+   "forma": "recta",
+   "sombra": "suave",
+   "borde": "1.5px",
+   "mayusculas": true
+  }
+ },
+ "modulos": {
+  "carta": false,
+  "carrito": false,
+  "reservas": false,
+  "estadias": true,
+  "admin": true
+ },
+ "pagos": {},
+ "estadias": {
+  "habitaciones": [
+   {
+    "id": "bungalow-1",
+    "nombre": "Bungalow 1",
+    "descripcion": "Casa de 2 plantas · 2 dormitorios · vista al mar",
+    "capacidad": 4,
+    "foto": "img/u/bungalow-1-01-s.webp"
+   },
+   {
+    "id": "bungalow-2",
+    "nombre": "Bungalow 2",
+    "descripcion": "Casa de 2 plantas · 2 dormitorios · vista al mar",
+    "capacidad": 4,
+    "foto": "img/u/bungalow-2-01-s.webp"
+   },
+   {
+    "id": "bungalow-3",
+    "nombre": "Bungalow 3",
+    "descripcion": "Casa de 2 plantas · 3 dormitorios · cama king",
+    "capacidad": 5,
+    "foto": "img/u/bungalow-3-01-s.webp"
+   },
+   {
+    "id": "suite-1",
+    "nombre": "Suite 1",
+    "descripcion": "Planta alta · cama king · kitchenette",
+    "capacidad": 2,
+    "foto": "img/u/suite-1-01-s.webp"
+   },
+   {
+    "id": "suite-2",
+    "nombre": "Suite 2",
+    "descripcion": "Planta baja · 2 adultos + 2 niños · jardín propio",
+    "capacidad": 4,
+    "foto": "img/u/suite-2-01-s.webp"
+   },
+   {
+    "id": "master-suite",
+    "nombre": "Master Suite",
+    "descripcion": "Planta alta · cama king · hidromasaje",
+    "capacidad": 3,
+    "foto": "img/u/master-suite-01-s.webp"
+   }
+  ],
+  "tarifas": {
+   "base": {
+    "bungalow-1": 160,
+    "bungalow-2": 150,
+    "bungalow-3": 190,
+    "suite-1": 95,
+    "suite-2": 115,
+    "master-suite": 130
+   },
+   "temporadas": [
+    {
+     "id": "alta",
+     "nombre": "Temporada alta",
+     "desde": "12-20",
+     "hasta": "03-05",
+     "precios": {
+      "bungalow-1": 240,
+      "bungalow-2": 225,
+      "bungalow-3": 285,
+      "suite-1": 140,
+      "suite-2": 170,
+      "master-suite": 195
+     },
+     "minNoches": 5
+    }
+   ]
+  },
+  "sena": 0,
+  "minNoches": 2,
+  "maxNoches": 30,
+  "diasAdelante": 365,
+  "checkin": [
+   "14:00",
+   "20:00"
+  ],
+  "checkout": "10:00"
+ },
+ "horarios": {},
+ "textos": {
+  "estHabitacion": "Casa",
+  "estWA": "Hola Villa Juana! Quiero reservar {habitacion} del {llegada} al {salida} ({noches} noches, {huespedes} huéspedes). Soy {nombre}. Código {codigo}.",
+  "estPedidaSub": "Pedido {codigo}: {habitacion}, {llegada} → {salida}. Te escribimos por WhatsApp para confirmar."
+ }
+}
