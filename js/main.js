@@ -269,8 +269,11 @@ new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disco
 
 /* ---------- fotos del día: vista previa borrosa + se descubren recién cargadas ---------- */
 const figsDia = $$('.dia__foto');
-figsDia.forEach(f => { const im = $('img', f); const ok = () => f.classList.add('ok'); im.complete && im.naturalWidth ? ok() : im.addEventListener('load', ok, { once: true }); });
-fetch('img/lqip.json').then(r => r.json()).then(m => figsDia.forEach(f => { const k = $('img', f).getAttribute('src'); if (m[k]) f.style.setProperty('--ph', `url("${m[k]}")`); })).catch(() => {});
+figsDia.forEach(f => { const im = $('img', f); im.addEventListener('load', () => f.classList.add('ok'), { once: true }); });
+// se piden con anticipación (1,5 pantallas antes) para que la foto ya esté lista cuando se descubre
+const ioPide = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const im = $('img', e.target); if (im.dataset.src) { im.src = im.dataset.src; im.removeAttribute('data-src'); } ioPide.unobserve(e.target); }), { rootMargin: '150% 0px' });
+figsDia.forEach(f => ioPide.observe(f));
+fetch('img/lqip.json').then(r => r.json()).then(m => figsDia.forEach(f => { const im = $('img', f); const k = im.dataset.src || im.getAttribute('src'); if (m[k]) f.style.setProperty('--ph', `url("${m[k]}")`); })).catch(() => {});
 
 /* ---------- botón fijo: se esconde donde ya hay un "Ver fechas" a la vista y al llegar al pie ---------- */
 const tapan = new Set();
