@@ -32,7 +32,7 @@ function trazar(path, ms, delay = 0) {
 function entradaHero() {
   const els = [$('.ha-v'), $('.ha-j'), $('.ha-pie')];
   els.forEach((el, i) => el.animate([{ opacity: 0, transform: `translate(${i === 0 ? -30 : i === 1 ? 30 : 0}px, ${i === 2 ? 18 : 0}px)` }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 80 * i, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }));
-  $('.ha-ventana').animate([{ clipPath: 'polygon(7.2% 97.8%,52.3% 97.8%,95.1% 97.8%,95.1% 97.8%,7.2% 97.8%)' }, { clipPath: 'polygon(7.2% 33.8%,52.3% 6.1%,95.1% 34.5%,95.1% 97.8%,7.2% 97.8%)' }], { duration: 900, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'backwards' });
+  $('.ha-ventana').animate([{ clipPath: 'polygon(7.2% 97.1%,52.3% 97.1%,95.1% 97.1%,95.1% 97.1%,7.2% 97.1%)' }, { clipPath: 'polygon(7.2% 33.8%,52.3% 6.1%,95.1% 34.5%,95.1% 97.1%,7.2% 97.1%)' }], { duration: 900, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'backwards' });
 }
 async function intro() {
   const html = document.documentElement, box = $('.intro');
@@ -173,6 +173,7 @@ function cargarMapa() {
     const pin = L.divIcon({ className: 'pin-vj', iconSize: [56, 64], iconAnchor: [28, 62], html: `<div class="pin-vj__in"><svg viewBox="-24 -24 312 340" aria-hidden="true"><path d="M-6 290 L-6 88 L138 -8 L270 88 L270 290 Z" fill="#F4F1E8" stroke="#263126" stroke-width="8"/><path d="${D}" fill="none" stroke="#55543A" stroke-width="22"/><path d="M118 290 L138 330 L158 290" fill="#263126"/></svg></div>` });
     L.marker([LAT, LNG], { icon: pin, title: 'Villa Juana', keyboard: false }).addTo(map);
   };
+  sc.onerror = () => { el.innerHTML = `<div class="mapa__falla"><p>Tiburón y Medusa, Punta del Diablo</p><a class="btn-linea" href="https://www.google.com/maps/search/?api=1&query=Villa%20Juana%20bungalows%20%26%20suites&query_place_id=ChIJ23OW4Z4tc5UR72Rva4o01rQ" target="_blank" rel="noopener"><span>Ver en Google Maps</span></a></div>`; };
   document.head.append(sc);
 }
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); cargarMapa(); } }, { rootMargin: '600px' }).observe($('[data-mapa]'));
@@ -203,7 +204,7 @@ new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect()
       const ymF = (lb + c.t) / 2, xR = Math.min(tr.width - 4, c.l + 264 * k + (esDesk() ? 60 : 22));
       d += ` L${last} ${ymF} L${xR} ${ymF} L${xR} ${yLow} L${x0} ${yLow}`;
       const dPre = d + ` L${x0} ${y0}`;
-      d = dPre + ' ' + P.slice(1).map(p => 'L' + pt(p).join(' ')).join(' ');
+      d = dPre;
       svg.setAttribute('viewBox', `0 0 ${tr.width} ${tr.height}`);
       base.setAttribute('d', d); trazo.setAttribute('d', d);
       base.style.strokeWidth = trazo.style.strokeWidth = '';
@@ -222,7 +223,6 @@ new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect()
       const tY = innerHeight * .62 - tr.top;
       let drawn = 0;
       for (const [l, y] of S) { if (y <= tY) drawn = l; else break; }
-      if (tY > casaTop + casaH * .2) drawn = Lpre + (L - Lpre) * Math.min(1, (tY - casaTop - casaH * .2) / (casaH * .6));
       trazo.style.strokeDasharray = `${drawn} ${L + 10}`;
     }
     addEventListener('scroll', () => { if (!rq) rq = requestAnimationFrame(pintar); }, { passive: true });
@@ -254,10 +254,29 @@ function cargarKit() {
   kitP ||= import('../kit/kit.js?v=1').then(({ initKit }) => initKit({ config: 'cliente.json', badge: true, imagenes: { lqip: 'img/lqip.json' } })).then(k => {
     kit = k;
     const tar = kit.estadias?.config?.tarifas;
-    if (tar) $$('[data-desde]').forEach(b => { const id = b.dataset.desde; const vals = [tar.base?.[id], ...(tar.temporadas || []).map(t => t.precios?.[id])].filter(v => v != null); if (vals.length) b.textContent = `desde ${kit.money(Math.min(...vals))} la noche`; });
+    if (tar) $$('[data-desde]').forEach(b => { const id = b.dataset.desde; const vals = [tar.base?.[id], ...(tar.temporadas || []).map(t => t.precios?.[id])].filter(v => v != null); if (vals.length) b.innerHTML = `<small>desde</small>U$S ${Math.min(...vals)}`; });
     if (pedido) { kit.estadias.abrir(pedido); pedido = null; }
     return kit;
   });
   return kitP;
 }
 if (document.readyState === 'complete') setTimeout(cargarKit, 300); else addEventListener('load', () => setTimeout(cargarKit, 300));
+
+/* ---------- final del día: la línea gruesa arma la casa con su espiral ---------- */
+const logoFin = $('.dia__logo path'); logoFin.setAttribute('d', D);
+if (!reduce) { const L = logoFin.getTotalLength(); logoFin.style.strokeDasharray = L; logoFin.style.strokeDashoffset = L; }
+new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); logoFin.style.transition = 'stroke-dashoffset 1.3s cubic-bezier(.65,0,.25,1)'; logoFin.style.strokeDashoffset = 0; }, { threshold: .45 }).observe($('.dia__casa'));
+
+/* ---------- fotos del día: vista previa borrosa + se descubren recién cargadas ---------- */
+const figsDia = $$('.dia__foto');
+figsDia.forEach(f => { const im = $('img', f); const ok = () => f.classList.add('ok'); im.complete && im.naturalWidth ? ok() : im.addEventListener('load', ok, { once: true }); });
+fetch('img/lqip.json').then(r => r.json()).then(m => figsDia.forEach(f => { const k = $('img', f).getAttribute('src'); if (m[k]) f.style.setProperty('--ph', `url("${m[k]}")`); })).catch(() => {});
+
+/* ---------- botón fijo: se esconde donde ya hay un "Ver fechas" a la vista y al llegar al pie ---------- */
+const tapan = new Set();
+new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? tapan.add(e.target) : tapan.delete(e.target)); document.documentElement.classList.toggle('en-pie', tapan.size > 0); }, { threshold: .2 }).observe($('.pie'));
+const ioTapa = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? tapan.add(e.target) : tapan.delete(e.target)); document.documentElement.classList.toggle('en-pie', tapan.size > 0); }, { threshold: .5 });
+[$('.reserva__cab .btn-linea'), $('.dia__fin .btn-linea')].forEach(el => el && ioTapa.observe(el));
+
+/* ---------- la píldora del panel no tapa el WOW en el celu ---------- */
+new IntersectionObserver(([e]) => document.documentElement.classList.toggle('en-wow', e.isIntersecting), { threshold: 0, rootMargin: '-20% 0px -20% 0px' }).observe($('.dia'));

@@ -129,6 +129,7 @@
  "textos": {
   "estHabitacion": "Casa",
   "estWA": "Hola Villa Juana! Quiero reservar {habitacion} del {llegada} al {salida} ({noches} noches, {huespedes} huéspedes). Soy {nombre}. Código {codigo}.",
-  "estPedidaSub": "Pedido {codigo}: {habitacion}, {llegada} → {salida}. Te escribimos por WhatsApp para confirmar."
+  "estPedidaSub": "Pedido {codigo}: {habitacion}, {llegada} → {salida}. Te escribimos por WhatsApp para confirmar.",
+  "estHorarios": "Check-in de {desde} a {hasta} hs · salida hasta las {salida} hs"
  }
 }
